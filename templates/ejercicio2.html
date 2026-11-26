@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 - Inicio de sesion</title>
+    <link rel="stylesheet" href="../static/style.css">
+
+</head>
+
+<body class="landscape_index">
+
+    <form id="inicio_sesion" action="/ejercicio2" class="formulario1" method="POST">
+        <label for="user">Ingresa tu nombre:</label>
+        <input type="text" required name="user" id="user">
+
+        <!--    name -> para agrupar inputs
+                id -> identificador del elemento para CSS Y JAVASCRIPT
+                for -> vincula el label con el id del elemento
+                        para funciones de accesibilidad                -->
+
+        <br>
+        <label for="pass">Ingresa tu contraseña</label>
+        <input type="password" required name="pass" id="pass">
+        <br>
+
+        <button type="submit" class="ej1_enviar">Verificar</button>
+        <br>
+        <div id="log_inicio_sesion">
+            {%if estado_sesion is defined and estado_sesion== true %}
+            <p>Bienvenido {{rol}} {{nombre_usuario}}</p>
+
+            {% elif estado_sesion is defined and estado_sesion== false %}
+            <p>Usuario o contraseña incorrecta</p>
+
+            {%endif%}
+            <!--
+            Al inicio no debe haber nada escrito en este espacio, luego
+
+            Aqui falta añadir la condicion
+            En caso de que no este registrado el usuario indicar 
+            "Usuario o contraseña incorrecta"
+            
+            En caso de estar registrado el usuario previamente se debe indicar
+            "Bienvenido {{rol_usuario}} {{nombre_usuario}}"
+             -->
+        </div>
+    </form>
+
+</body>
+
+</html>
